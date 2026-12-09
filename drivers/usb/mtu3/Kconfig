@@ -61,4 +61,18 @@ config USB_MTU3_DEBUG
 	help
 	  Say Y here to enable debugging messages in the MTU3 Driver.
 
+config USB_MTU3_UDC_NAME
+	string "MTU3 UDC (gadget controller) name"
+	depends on USB_MTU3_PLAT_PHONE
+	default "musb-hdrc"
+	help
+	  Name of the MTU3 device, which is also the name of the UDC under
+	  /sys/class/udc. Android's USB gadget HAL binds the gadget by
+	  writing the value of the property sys.usb.controller into
+	  /config/usb_gadget/g1/UDC, so this must match what the ROM
+	  expects. Check "getprop sys.usb.controller" on the target ROM
+	  (for example "musb-hdrc" or "usb0").
+
+	  If unsure, keep "musb-hdrc".
+
 endif

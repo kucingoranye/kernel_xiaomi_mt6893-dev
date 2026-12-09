@@ -601,7 +601,7 @@ static int mtu3_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, ssusb);
 	ssusb->dev = dev;
 
-	dev_set_name(dev, "musb-hdrc");
+	dev_set_name(dev, "%s", CONFIG_USB_MTU3_UDC_NAME);
 	/*
 	 * fix uaf(use afer free) issue:backup pdev->name,
 	 * device_rename will free pdev->name
